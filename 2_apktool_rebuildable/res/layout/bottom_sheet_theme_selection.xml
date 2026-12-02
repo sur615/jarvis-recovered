@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="@drawable/bg_jarvis_dock" android:paddingTop="20.0dip" android:paddingBottom="32.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="20.0dip" android:paddingEnd="20.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <View android:layout_gravity="center_horizontal" android:background="@drawable/bg_jarvis_chip" android:layout_width="40.0dip" android:layout_height="4.0dip" android:layout_marginBottom="16.0dip" />
+    <TextView android:textSize="20.0sp" android:textStyle="bold" android:textColor="?themeTextPrimary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Select App Theme" android:fontFamily="sans-serif-medium" />
+    <TextView android:textSize="12.0sp" android:textColor="?themeTextMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:layout_marginBottom="16.0dip" android:text="Restyles the entire app and the neural orb" android:fontFamily="sans-serif" />
+    <androidx.core.widget.NestedScrollView android:layout_width="fill_parent" android:layout_height="wrap_content" android:fillViewport="true">
+        <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/cardThemeLight" android:background="@drawable/bg_jarvis_card" android:padding="16.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="10.0dip">
+                <View android:background="@drawable/bg_jarvis_chip" android:layout_width="28.0dip" android:layout_height="28.0dip" android:backgroundTint="#fff4f6fb" />
+                <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dip">
+                    <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?themeTextPrimary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Light" android:fontFamily="sans-serif-medium" />
+                    <TextView android:textSize="12.0sp" android:textColor="?themeTextMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Crisp studio white • Blue &amp; Violet accents" android:fontFamily="sans-serif" />
+                </LinearLayout>
+                <ImageView android:id="@id/ivCheckLight" android:layout_width="20.0dip" android:layout_height="20.0dip" android:src="@drawable/ic_checklist_tasks" app:tint="?themeAccent" />
+            </LinearLayout>
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/cardThemeDark" android:background="@drawable/bg_jarvis_card" android:padding="16.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="10.0dip">
+                <View android:background="@drawable/bg_jarvis_chip" android:layout_width="28.0dip" android:layout_height="28.0dip" android:backgroundTint="#ff0a0d1f" />
+                <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dip">
+                    <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?themeTextPrimary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Dark" android:fontFamily="sans-serif-medium" />
+                    <TextView android:textSize="12.0sp" android:textColor="?themeTextMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Deep midnight cosmic • Neon cyan &amp; purple" android:fontFamily="sans-serif" />
+                </LinearLayout>
+                <ImageView android:id="@id/ivCheckDark" android:layout_width="20.0dip" android:layout_height="20.0dip" android:src="@drawable/ic_checklist_tasks" app:tint="?themeAccent" />
+            </LinearLayout>
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/cardThemeRed" android:background="@drawable/bg_jarvis_card" android:padding="16.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="10.0dip">
+                <View android:background="@drawable/bg_jarvis_chip" android:layout_width="28.0dip" android:layout_height="28.0dip" android:backgroundTint="#ff2a0a10" />
+                <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dip">
+                    <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?themeTextPrimary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Red" android:fontFamily="sans-serif-medium" />
+                    <TextView android:textSize="12.0sp" android:textColor="?themeTextMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Obsidian crimson • Laser coral &amp; flame" android:fontFamily="sans-serif" />
+                </LinearLayout>
+                <ImageView android:id="@id/ivCheckRed" android:layout_width="20.0dip" android:layout_height="20.0dip" android:src="@drawable/ic_checklist_tasks" app:tint="?themeAccent" />
+            </LinearLayout>
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/cardThemeSunset" android:background="@drawable/bg_jarvis_card" android:padding="16.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="10.0dip">
+                <View android:background="@drawable/bg_jarvis_chip" android:layout_width="28.0dip" android:layout_height="28.0dip" android:backgroundTint="#ffffe7e1" />
+                <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dip">
+                    <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?themeTextPrimary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Sunset" android:fontFamily="sans-serif-medium" />
+                    <TextView android:textSize="12.0sp" android:textColor="?themeTextMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Warm pastel peach • Coral &amp; magenta twilight" android:fontFamily="sans-serif" />
+                </LinearLayout>
+                <ImageView android:id="@id/ivCheckSunset" android:layout_width="20.0dip" android:layout_height="20.0dip" android:src="@drawable/ic_checklist_tasks" app:tint="?themeAccent" />
+            </LinearLayout>
+            <LinearLayout android:orientation="vertical" android:id="@id/cardThemeCustom" android:background="@drawable/bg_jarvis_card" android:padding="16.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="10.0dip">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <View android:id="@id/viewCustomPreview" android:background="@drawable/bg_jarvis_chip" android:layout_width="28.0dip" android:layout_height="28.0dip" android:backgroundTint="#ff8b5cf6" />
+                    <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dip">
+                        <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?themeTextPrimary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Custom Background" android:fontFamily="sans-serif-medium" />
+                        <TextView android:textSize="12.0sp" android:textColor="?themeTextMuted" android:id="@id/tvCustomSubtitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Choose any HEX colour (#RRGGBB)" android:fontFamily="sans-serif" />
+                    </LinearLayout>
+                    <ImageView android:id="@id/ivCheckCustom" android:layout_width="20.0dip" android:layout_height="20.0dip" android:src="@drawable/ic_checklist_tasks" app:tint="?themeAccent" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dip">
+                    <EditText android:textSize="14.0sp" android:textColor="?themeTextPrimary" android:textColorHint="?themeTextMuted" android:id="@id/etCustomHex" android:background="@drawable/bg_jarvis_card" android:layout_width="0.0dip" android:layout_height="44.0dip" android:text="\#1E1B4B" android:hint="\#1E1B4B" android:singleLine="true" android:layout_weight="1.0" android:paddingStart="12.0dip" android:paddingEnd="12.0dip" />
+                    <com.google.android.material.button.MaterialButton android:textColor="#ffffffff" android:id="@id/btnApplyCustom" android:layout_width="wrap_content" android:layout_height="44.0dip" android:text="Apply" android:layout_marginStart="10.0dip" app:backgroundTint="?themeAccent" app:cornerRadius="10.0dip" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dip">
+                    <View android:id="@id/swatch1" android:background="@drawable/bg_jarvis_chip" android:layout_width="32.0dip" android:layout_height="32.0dip" android:layout_margin="4.0dip" android:backgroundTint="#ff000000" />
+                    <View android:id="@id/swatch2" android:background="@drawable/bg_jarvis_chip" android:layout_width="32.0dip" android:layout_height="32.0dip" android:layout_margin="4.0dip" android:backgroundTint="#ff1e1b4b" />
+                    <View android:id="@id/swatch3" android:background="@drawable/bg_jarvis_chip" android:layout_width="32.0dip" android:layout_height="32.0dip" android:layout_margin="4.0dip" android:backgroundTint="#ff042f2e" />
+                    <View android:id="@id/swatch4" android:background="@drawable/bg_jarvis_chip" android:layout_width="32.0dip" android:layout_height="32.0dip" android:layout_margin="4.0dip" android:backgroundTint="#ff451a03" />
+                    <View android:id="@id/swatch5" android:background="@drawable/bg_jarvis_chip" android:layout_width="32.0dip" android:layout_height="32.0dip" android:layout_margin="4.0dip" android:backgroundTint="#fff0fdf4" />
+                    <View android:id="@id/swatch6" android:background="@drawable/bg_jarvis_chip" android:layout_width="32.0dip" android:layout_height="32.0dip" android:layout_margin="4.0dip" android:backgroundTint="#fffaf5ff" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

@@ -1,0 +1,11 @@
+.class public interface abstract Lk2/a;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+# interfaces
+.implements LX1/a;
+
+
+# virtual methods
+.method public abstract invoke()Ljava/lang/Object;
+.end method

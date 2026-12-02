@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:background="?themeBg" android:paddingTop="16.0dip" android:paddingBottom="100.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent" android:paddingStart="20.0dip" android:paddingEnd="20.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <View android:id="@id/glowOrbTopRight" android:background="?themeGlowBlob1" android:layout_width="280.0dip" android:layout_height="280.0dip" android:layout_marginTop="-70.0dip" android:layout_marginEnd="-70.0dip" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
+    <View android:id="@id/glowOrbCenterLeft" android:background="?themeGlowBlob2" android:layout_width="260.0dip" android:layout_height="260.0dip" android:layout_marginStart="-80.0dip" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+    <View android:id="@id/glowOrbBottom" android:background="?themeGlowBlob3" android:layout_width="280.0dip" android:layout_height="280.0dip" android:layout_marginBottom="-60.0dip" android:layout_marginEnd="-40.0dip" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" />
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/layoutHeader" android:layout_width="fill_parent" android:layout_height="wrap_content" app:layout_constraintTop_toTopOf="parent">
+        <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+            <TextView android:textSize="22.0sp" android:textStyle="bold" android:textColor="?themeTextPrimary" android:id="@id/tvSettingsTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Settings &amp; Intelligence" android:fontFamily="sans-serif-medium" />
+            <TextView android:textSize="12.0sp" android:textColor="?themeTextMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="System preferences &amp; neural configuration" android:fontFamily="sans-serif" />
+        </LinearLayout>
+        <ImageView android:layout_width="28.0dip" android:layout_height="28.0dip" android:src="@drawable/ic_sparkle" android:contentDescription="AI" app:tint="?themeAccent" />
+    </LinearLayout>
+    <ScrollView android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_marginTop="16.0dip" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintTop_toBottomOf="@id/layoutHeader">
+        <LinearLayout android:orientation="vertical" android:paddingBottom="32.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <LinearLayout android:orientation="vertical" android:id="@id/cardProfile" android:background="@drawable/bg_jarvis_action_card" android:padding="18.0dip" android:focusable="true" android:clickable="true" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="22.0dip">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <FrameLayout android:layout_width="56.0dip" android:layout_height="56.0dip">
+                        <ImageView android:background="@drawable/bg_jarvis_icon_square" android:padding="12.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent" android:src="@drawable/ic_user_profile" android:scaleType="centerInside" android:contentDescription="Avatar" app:tint="?themeAccent" />
+                        <View android:layout_gravity="end|bottom|center" android:background="@drawable/bg_jarvis_mic_center" android:layout_width="12.0dip" android:layout_height="12.0dip" android:backgroundTint="@color/status_green" />
+                    </FrameLayout>
+                    <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dip">
+                        <TextView android:textSize="18.0sp" android:textStyle="bold" android:textColor="?themeTextPrimary" android:id="@id/tvProfileName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="jarvisxali" android:fontFamily="sans-serif-medium" />
+                        <TextView android:textSize="11.0sp" android:textColor="?themeTextMuted" android:id="@id/tvProfileSubtitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3.0dip" android:text="JARVIS OPERATOR • PRIMARY USER" android:fontFamily="sans-serif-medium" android:letterSpacing="0.06" />
+                    </LinearLayout>
+                    <ImageView android:layout_width="20.0dip" android:layout_height="20.0dip" android:src="@drawable/ic_edit" android:contentDescription="Edit" app:tint="?themeTextMuted" />
+                </LinearLayout>
+                <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="14.0dip">
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/chipProfileVoiceStatus" android:background="@drawable/bg_jarvis_status_badge_green" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="8.0dip" android:paddingHorizontal="10.0dip" android:paddingVertical="5.0dip">
+                        <ImageView android:id="@id/ivProfileVoiceBadgeIcon" android:layout_width="12.0dip" android:layout_height="12.0dip" android:src="@drawable/ic_verified_badge" app:tint="@color/status_green" />
+                        <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="@color/status_green" android:id="@id/tvProfileVoiceStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="VOICE ENROLLED" android:fontFamily="sans-serif-medium" android:layout_marginStart="5.0dip" android:letterSpacing="0.05" />
+                    </LinearLayout>
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="@drawable/bg_jarvis_status_badge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingHorizontal="10.0dip" android:paddingVertical="5.0dip">
+                        <ImageView android:layout_width="12.0dip" android:layout_height="12.0dip" android:src="@drawable/ic_settings_voice" app:tint="?themeAccent" />
+                        <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="?themeAccent" android:id="@id/tvProfilePersonaChip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="JARVIS PRO" android:fontFamily="sans-serif-medium" android:layout_marginStart="5.0dip" android:letterSpacing="0.05" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+            <TextView android:textSize="11.0sp" android:textStyle="bold" android:textColor="?themeTextMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="8.0dip" android:text="VOICE &amp; NEURAL INTELLIGENCE" android:fontFamily="sans-serif-medium" android:letterSpacing="0.08" />
+            <LinearLayout android:orientation="vertical" android:background="@drawable/bg_jarvis_card" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="22.0dip" android:paddingStart="16.0dip" android:paddingEnd="16.0dip">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/rowOwnerVoice" android:background="@drawable/bg_jarvis_row_item" android:paddingTop="14.0dip" android:paddingBottom="14.0dip" android:focusable="true" android:clickable="true" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <FrameLayout android:background="@drawable/bg_jarvis_icon_square" android:layout_width="40.0dip" android:layout_height="40.0dip">
+                        <ImageView android:layout_gravity="center" android:layout_width="22.0dip" android:layout_height="22.0dip" android:src="@drawable/ic_settings_owner_voice" android:contentDescription="Owner Voice" app:tint="?themeAccent" />
+                    </FrameLayout>
+                    <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dip">
+                        <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?themeTextPrimary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Owner Voice Biometrics" android:fontFamily="sans-serif-medium" />
+                        <TextView android:textSize="12.0sp" android:textColor="?themeTextMuted" android:id="@id/tvOwnerVoiceSubtitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="Voice Profile Active • Only you can speak" android:fontFamily="sans-serif" />
+                    </LinearLayout>
+                    <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="@color/status_green" android:id="@id/tvOwnerVoiceBadge" android:background="@drawable/bg_jarvis_status_badge_green" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ACTIVE" android:layout_marginEnd="8.0dip" android:paddingHorizontal="8.0dip" android:paddingVertical="3.0dip" />
+                    <ImageView android:layout_width="18.0dip" android:layout_height="18.0dip" android:src="@drawable/ic_arrow_right" android:contentDescription="Open" app:tint="?themeTextMuted" />
+                </LinearLayout>
+                <View android:background="?themeCardBorder" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/rowLanguage" android:background="@drawable/bg_jarvis_row_item" android:paddingTop="14.0dip" android:paddingBottom="14.0dip" android:focusable="true" android:clickable="true" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <FrameLayout android:background="@drawable/bg_jarvis_icon_square" android:layout_width="40.0dip" android:layout_height="40.0dip">
+                        <ImageView android:layout_gravity="center" android:layout_width="22.0dip" android:layout_height="22.0dip" android:src="@drawable/ic_settings_language" android:contentDescription="Language" app:tint="?themeAccent" />
+                    </FrameLayout>
+                    <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dip">
+                        <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?themeTextPrimary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Conversation Language" android:fontFamily="sans-serif-medium" />
+                        <TextView android:textSize="12.0sp" android:textColor="?themeTextMuted" android:id="@id/tvCurrentLanguage" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="Auto (All Indian Languages)" android:fontFamily="sans-serif" />
+                    </LinearLayout>
+                    <ImageView android:layout_width="18.0dip" android:layout_height="18.0dip" android:src="@drawable/ic_arrow_right" android:contentDescription="Open" app:tint="?themeTextMuted" />
+                </LinearLayout>
+                <View android:background="?themeCardBorder" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/rowPersonaVoice" android:background="@drawable/bg_jarvis_row_item" android:paddingTop="14.0dip" android:paddingBottom="14.0dip" android:focusable="true" android:clickable="true" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <FrameLayout android:background="@drawable/bg_jarvis_icon_square" android:layout_width="40.0dip" android:layout_height="40.0dip">
+                        <ImageView android:layout_gravity="center" android:layout_width="22.0dip" android:layout_height="22.0dip" android:src="@drawable/ic_settings_voice" android:contentDescription="Persona &amp; Voice" app:tint="?themeAccent" />
+                    </FrameLayout>
+                    <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dip">
+                        <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?themeTextPrimary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="AI Persona &amp; Voice" android:fontFamily="sans-serif-medium" />
+                        <TextView android:textSize="12.0sp" android:textColor="?themeTextMuted" android:id="@id/tvCurrentPersona" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="Jarvis Pro • Voice: Puck" android:fontFamily="sans-serif" />
+                    </LinearLayout>
+                    <ImageView android:layout_width="18.0dip" android:layout_height="18.0dip" android:src="@drawable/ic_arrow_right" android:contentDescription="Open" app:tint="?themeTextMuted" />
+                </LinearLayout>
+                <View android:background="?themeCardBorder" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/rowSilentMode" android:background="@drawable/bg_jarvis_row_item" android:paddingTop="14.0dip" android:paddingBottom="14.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <FrameLayout android:background="@drawable/bg_jarvis_icon_square" android:layout_width="40.0dip" android:layout_height="40.0dip">
+                        <ImageView android:layout_gravity="center" android:layout_width="22.0dip" android:layout_height="22.0dip" android:src="@drawable/ic_settings_silent" android:contentDescription="Silent Mode" app:tint="?themeAccent" />
+                    </FrameLayout>
+                    <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dip" android:layout_marginEnd="8.0dip">
+                        <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?themeTextPrimary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Silent Execution Mode" android:fontFamily="sans-serif-medium" />
+                        <TextView android:textSize="12.0sp" android:textColor="?themeTextMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="Execute device commands without vocal reply" android:fontFamily="sans-serif" />
+                    </LinearLayout>
+                    <com.google.android.material.materialswitch.MaterialSwitch android:id="@id/switchSilentMode" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                </LinearLayout>
+            </LinearLayout>
+            <TextView android:textSize="11.0sp" android:textStyle="bold" android:textColor="?themeTextMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="8.0dip" android:text="SYSTEM &amp; DATA ENGINE" android:fontFamily="sans-serif-medium" android:letterSpacing="0.08" />
+            <LinearLayout android:orientation="vertical" android:background="@drawable/bg_jarvis_card" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="22.0dip" android:paddingStart="16.0dip" android:paddingEnd="16.0dip">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/rowApiConnection" android:background="@drawable/bg_jarvis_row_item" android:paddingTop="14.0dip" android:paddingBottom="14.0dip" android:focusable="true" android:clickable="true" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <FrameLayout android:background="@drawable/bg_jarvis_icon_square" android:layout_width="40.0dip" android:layout_height="40.0dip">
+                        <ImageView android:layout_gravity="center" android:layout_width="22.0dip" android:layout_height="22.0dip" android:src="@drawable/ic_settings_plug" android:contentDescription="API" app:tint="?themeAccent" />
+                    </FrameLayout>
+                    <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dip">
+                        <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?themeTextPrimary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Gemini Live API &amp; Model" android:fontFamily="sans-serif-medium" />
+                        <TextView android:textSize="12.0sp" android:textColor="?themeTextMuted" android:id="@id/tvCurrentModel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="Gemini 3.1 Flash Live • WebSocket Engine" android:fontFamily="sans-serif" />
+                    </LinearLayout>
+                    <ImageView android:layout_width="18.0dip" android:layout_height="18.0dip" android:src="@drawable/ic_arrow_right" android:contentDescription="Open" app:tint="?themeTextMuted" />
+                </LinearLayout>
+                <View android:background="?themeCardBorder" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/rowMemory" android:background="@drawable/bg_jarvis_row_item" android:paddingTop="14.0dip" android:paddingBottom="14.0dip" android:focusable="true" android:clickable="true" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <FrameLayout android:background="@drawable/bg_jarvis_icon_square" android:layout_width="40.0dip" android:layout_height="40.0dip">
+                        <ImageView android:layout_gravity="center" android:layout_width="22.0dip" android:layout_height="22.0dip" android:src="@drawable/ic_settings_db" android:contentDescription="Memory" app:tint="?themeAccent" />
+                    </FrameLayout>
+                    <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dip">
+                        <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?themeTextPrimary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Neural Memory Bank" android:fontFamily="sans-serif-medium" />
+                        <TextView android:textSize="12.0sp" android:textColor="?themeTextMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="Search, review and back up learned facts" android:fontFamily="sans-serif" />
+                    </LinearLayout>
+                    <ImageView android:layout_width="18.0dip" android:layout_height="18.0dip" android:src="@drawable/ic_arrow_right" android:contentDescription="Open" app:tint="?themeTextMuted" />
+                </LinearLayout>
+                <View android:background="?themeCardBorder" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/rowPermissions" android:background="@drawable/bg_jarvis_row_item" android:paddingTop="14.0dip" android:paddingBottom="14.0dip" android:focusable="true" android:clickable="true" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <FrameLayout android:background="@drawable/bg_jarvis_icon_square" android:layout_width="40.0dip" android:layout_height="40.0dip">
+                        <ImageView android:layout_gravity="center" android:layout_width="22.0dip" android:layout_height="22.0dip" android:src="@drawable/ic_settings_shield" android:contentDescription="Permissions" app:tint="?themeAccent" />
+                    </FrameLayout>
+                    <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dip">
+                        <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?themeTextPrimary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="System Permissions" android:fontFamily="sans-serif-medium" />
+                        <TextView android:textSize="12.0sp" android:textColor="?themeTextMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="Microphone, Accessibility, Notifications &amp; System" android:fontFamily="sans-serif" />
+                    </LinearLayout>
+                    <ImageView android:layout_width="18.0dip" android:layout_height="18.0dip" android:src="@drawable/ic_arrow_right" android:contentDescription="Open" app:tint="?themeTextMuted" />
+                </LinearLayout>
+                <View android:background="?themeCardBorder" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/rowOverlayAvatars" android:background="@drawable/bg_jarvis_row_item" android:paddingTop="14.0dip" android:paddingBottom="14.0dip" android:focusable="true" android:clickable="true" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <FrameLayout android:background="@drawable/bg_jarvis_icon_square" android:layout_width="40.0dip" android:layout_height="40.0dip">
+                        <ImageView android:layout_gravity="center" android:layout_width="22.0dip" android:layout_height="22.0dip" android:src="@drawable/ic_settings_palette" android:contentDescription="Overlay avatars" app:tint="?themeAccent" />
+                    </FrameLayout>
+                    <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dip">
+                        <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?themeTextPrimary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Overlay Avatars" />
+                        <TextView android:textSize="12.0sp" android:textColor="?themeTextMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="Choose a floating avatar or turn the overlay off" />
+                    </LinearLayout>
+                    <ImageView android:layout_width="18.0dip" android:layout_height="18.0dip" android:src="@drawable/ic_arrow_right" android:contentDescription="Open" app:tint="?themeTextMuted" />
+                </LinearLayout>
+                <View android:background="?themeCardBorder" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/rowApplications" android:background="@drawable/bg_jarvis_row_item" android:paddingTop="14.0dip" android:paddingBottom="14.0dip" android:focusable="true" android:clickable="true" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <FrameLayout android:background="@drawable/bg_jarvis_icon_square" android:layout_width="40.0dip" android:layout_height="40.0dip">
+                        <ImageView android:layout_gravity="center" android:layout_width="22.0dip" android:layout_height="22.0dip" android:src="@drawable/ic_settings_apps" android:contentDescription="Apps" app:tint="?themeAccent" />
+                    </FrameLayout>
+                    <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dip">
+                        <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?themeTextPrimary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="App Control &amp; Hands-Free" android:fontFamily="sans-serif-medium" />
+                        <TextView android:textSize="12.0sp" android:textColor="?themeTextMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="WhatsApp, YouTube, Media &amp; Phone Automation" android:fontFamily="sans-serif" />
+                    </LinearLayout>
+                    <ImageView android:layout_width="18.0dip" android:layout_height="18.0dip" android:src="@drawable/ic_arrow_right" android:contentDescription="Open" app:tint="?themeTextMuted" />
+                </LinearLayout>
+            </LinearLayout>
+            <TextView android:textSize="11.0sp" android:textStyle="bold" android:textColor="?themeTextMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="8.0dip" android:text="APPEARANCE &amp; SECURITY" android:fontFamily="sans-serif-medium" android:letterSpacing="0.08" />
+            <LinearLayout android:orientation="vertical" android:background="@drawable/bg_jarvis_card" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="24.0dip" android:paddingStart="16.0dip" android:paddingEnd="16.0dip">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/rowAppTheme" android:background="@drawable/bg_jarvis_row_item" android:paddingTop="14.0dip" android:paddingBottom="14.0dip" android:focusable="true" android:clickable="true" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <FrameLayout android:background="@drawable/bg_jarvis_icon_square" android:layout_width="40.0dip" android:layout_height="40.0dip">
+                        <ImageView android:layout_gravity="center" android:layout_width="22.0dip" android:layout_height="22.0dip" android:src="@drawable/ic_settings_palette" android:contentDescription="Theme" app:tint="?themeAccent" />
+                    </FrameLayout>
+                    <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dip">
+                        <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?themeTextPrimary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Theme &amp; 3D Orb Colors" android:fontFamily="sans-serif-medium" />
+                        <TextView android:textSize="12.0sp" android:textColor="?themeTextMuted" android:id="@id/tvCurrentTheme" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="Light Theme" android:fontFamily="sans-serif" />
+                    </LinearLayout>
+                    <ImageView android:layout_width="18.0dip" android:layout_height="18.0dip" android:src="@drawable/ic_arrow_right" android:contentDescription="Open" app:tint="?themeTextMuted" />
+                </LinearLayout>
+                <View android:background="?themeCardBorder" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/rowPrivacyPolicy" android:background="@drawable/bg_jarvis_row_item" android:paddingTop="14.0dip" android:paddingBottom="14.0dip" android:focusable="true" android:clickable="true" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <FrameLayout android:background="@drawable/bg_jarvis_icon_square" android:layout_width="40.0dip" android:layout_height="40.0dip">
+                        <ImageView android:layout_gravity="center" android:layout_width="22.0dip" android:layout_height="22.0dip" android:src="@drawable/ic_settings_lock" android:contentDescription="Privacy" app:tint="?themeAccent" />
+                    </FrameLayout>
+                    <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dip">
+                        <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?themeTextPrimary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Privacy &amp; Data Shield" android:fontFamily="sans-serif-medium" />
+                        <TextView android:textSize="12.0sp" android:textColor="?themeTextMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="On-device biometric processing &amp; TLS encryption" android:fontFamily="sans-serif" />
+                    </LinearLayout>
+                    <ImageView android:layout_width="18.0dip" android:layout_height="18.0dip" android:src="@drawable/ic_arrow_right" android:contentDescription="Open" app:tint="?themeTextMuted" />
+                </LinearLayout>
+                <View android:background="?themeCardBorder" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/rowAppIdentity" android:background="@drawable/bg_jarvis_row_item" android:paddingTop="14.0dip" android:paddingBottom="14.0dip" android:focusable="true" android:clickable="true" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <FrameLayout android:background="@drawable/bg_jarvis_icon_square" android:layout_width="40.0dip" android:layout_height="40.0dip">
+                        <ImageView android:layout_gravity="center" android:layout_width="22.0dip" android:layout_height="22.0dip" android:src="@drawable/ic_settings_shield" android:contentDescription="App identity and integrity" app:tint="?themeAccent" />
+                    </FrameLayout>
+                    <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dip">
+                        <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?themeTextPrimary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="App Identity &amp; Integrity" android:fontFamily="sans-serif-medium" />
+                        <TextView android:textSize="12.0sp" android:textColor="?themeTextMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="Publisher, app ID and signing certificate status" />
+                    </LinearLayout>
+                    <ImageView android:layout_width="18.0dip" android:layout_height="18.0dip" android:src="@drawable/ic_arrow_right" android:contentDescription="Open" app:tint="?themeTextMuted" />
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="16.0dip">
+                <ImageButton android:id="@id/btnSocialTelegram" android:background="@drawable/bg_jarvis_icon_square" android:layout_width="48.0dip" android:layout_height="48.0dip" android:src="@drawable/ic_social_telegram" android:contentDescription="Telegram" android:layout_marginEnd="12.0dip" app:tint="?themeAccent" />
+                <ImageButton android:id="@id/btnSocialInstagram" android:background="@drawable/bg_jarvis_icon_square" android:layout_width="48.0dip" android:layout_height="48.0dip" android:src="@drawable/ic_social_instagram" android:contentDescription="Instagram" android:layout_marginEnd="12.0dip" app:tint="?themeAccent" />
+                <ImageButton android:id="@id/btnSocialYoutube" android:background="@drawable/bg_jarvis_icon_square" android:layout_width="48.0dip" android:layout_height="48.0dip" android:src="@drawable/ic_social_youtube" android:contentDescription="YouTube" app:tint="?themeAccent" />
+            </LinearLayout>
+            <TextView android:textSize="12.0sp" android:textColor="?themeTextMuted" android:gravity="center" android:id="@id/tvFooterCredit" android:focusable="true" android:clickable="true" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="JARVIS INTELLIGENCE OS • v3.1 PRO\nEngineered by jarvisxali" android:lineSpacingExtra="4.0dip" android:fontFamily="sans-serif-medium" />
+        </LinearLayout>
+    </ScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

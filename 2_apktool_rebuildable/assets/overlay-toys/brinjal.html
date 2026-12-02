@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en" style="background:transparent">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Baingan Buddy</title>
+<style>
+  html,body{height:100%;margin:0;background:transparent;overflow:hidden;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  #stage{position:absolute;inset:0}
+  #glow{position:absolute;left:50%;bottom:6%;width:78%;height:70%;transform:translateX(-50%);
+        background:radial-gradient(closest-side,rgba(168,120,255,.28),rgba(168,120,255,0));border-radius:50%;pointer-events:none}
+  svg#bud{position:absolute;left:50%;bottom:0;width:72%;height:78%;transform:translateX(-50%);overflow:visible}
+  #bubble{position:absolute;left:50%;top:1%;max-width:94%;min-width:34px;transform:translateX(-50%) scale(.6);opacity:0;
+          background:#fff;color:#2a1650;border:2px solid #2a1650;border-radius:13px;padding:3px 8px;
+          font-weight:800;font-size:10px;line-height:12px;text-align:center;word-break:break-word;
+          box-shadow:0 2px 6px rgba(42,22,80,.25);transition:opacity .18s,transform .22s cubic-bezier(.3,1.6,.5,1);pointer-events:none;z-index:5}
+  #bubble.show{opacity:1;transform:translateX(-50%) scale(1)}
+  #bubble.user{background:#efe6ff;border-color:#6b3fc7}
+  #bubble:after{content:"";position:absolute;left:50%;bottom:-7px;width:9px;height:9px;background:inherit;border-right:2px solid;border-bottom:2px solid;border-color:inherit;transform:translateX(-50%) rotate(45deg)}
+  .fx{position:absolute;pointer-events:none;font-size:15px;opacity:0;z-index:4;will-change:transform,opacity}
+  @keyframes rise{0%{opacity:0;transform:translate(0,0) scale(.5)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx,0),-46px) scale(1.15)}}
+  @keyframes pop{0%{opacity:0;transform:scale(.3)}30%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:scale(1) translateY(-14px)}}
+  @keyframes dots{0%,20%{opacity:.15}50%{opacity:1}80%,100%{opacity:.15}}
+  #think{position:absolute;right:12%;top:30%;font-weight:900;font-size:15px;color:#6b3fc7;opacity:0;letter-spacing:1px;z-index:4;transition:opacity .2s}
+  #think.on{opacity:1}
+  #think i{font-style:normal;animation:dots 1.1s infinite}
+  #think i:nth-child(2){animation-delay:.18s}#think i:nth-child(3){animation-delay:.36s}
+  #wave{position:absolute;left:50%;bottom:12%;width:60%;height:60%;margin-left:-30%;border:2px solid rgba(160,110,255,.7);border-radius:50%;opacity:0;pointer-events:none}
+  @keyframes ring{0%{opacity:.7;transform:scale(.7)}100%{opacity:0;transform:scale(1.35)}}
+  #wave.on{animation:ring 1.2s ease-out infinite}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="glow"></div>
+  <div id="wave"></div>
+  <div id="bubble"></div>
+  <div id="think"><i>.</i><i>.</i><i>.</i></div>
+
+  <svg id="bud" viewBox="0 0 140 150" xmlns="http://www.w3.org/2000/svg" aria-label="Baingan Buddy">
+    <defs>
+      <linearGradient id="gBody" gradientUnits="userSpaceOnUse" x1="40" y1="26" x2="104" y2="130">
+        <stop offset="0" stop-color="#b28bff"/><stop offset=".45" stop-color="#8456e6"/><stop offset="1" stop-color="#5a30b4"/>
+      </linearGradient>
+      <radialGradient id="gBelly" cx="50%" cy="55%" r="50%">
+        <stop offset="0" stop-color="#c9a9ff" stop-opacity=".55"/><stop offset="1" stop-color="#c9a9ff" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="gLeaf" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#7be08a"/><stop offset="1" stop-color="#2f9e56"/>
+      </linearGradient>
+      <radialGradient id="gIris" cx="40%" cy="35%" r="75%">
+        <stop offset="0" stop-color="#7d5cff"/><stop offset=".55" stop-color="#3a1f9a"/><stop offset="1" stop-color="#150a3a"/>
+      </radialGradient>
+      <radialGradient id="gHand" cx="35%" cy="30%" r="80%">
+        <stop offset="0" stop-color="#c2a2ff"/><stop offset="1" stop-color="#7a4ddb"/>
+      </radialGradient>
+      <filter id="blur2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>
+      <clipPath id="clipL"><ellipse cx="54" cy="78" rx="11.2" ry="12.6"/></clipPath>
+      <clipPath id="clipR"><ellipse cx="86" cy="78" rx="11.2" ry="12.6"/></clipPath>
+      <clipPath id="clipMouth"><ellipse id="cmE" cx="70" cy="101" rx="6" ry="5"/></clipPath>
+      <path id="bodyP" d="M70 26C50 26 38 40 33 62C28 84 30 100 42 114C52 125 62 128 70 128C78 128 88 125 98 114C110 100 112 84 107 62C102 40 90 26 70 26Z"/>
+    </defs>
+
+    <!-- ground shadow -->
+    <ellipse id="shadow" cx="70" cy="137" rx="30" ry="5" fill="#2a1650" opacity=".22"/>
+
+    <g id="all">
+      <!-- fuzzy rim (generated) -->
+      <g id="fur"></g>
+
+      <!-- antenna (stem + star) -->
+      <g id="ant">
+        <path d="M70 30C70 22 72 15 75 9" fill="none" stroke="#2f9e56" stroke-width="3" stroke-linecap="round"/>
+        <g id="star" transform="translate(76 7)">
+          <path d="M0 -7L2.1 -2.4L7 -2.1L3.2 1.2L4.4 6L0 3.3L-4.4 6L-3.2 1.2L-7 -2.1L-2.1 -2.4Z" fill="#ffd84a" stroke="#c98d00" stroke-width="1" stroke-linejoin="round"/>
+          <circle cx="-1.6" cy="-2.2" r="1.2" fill="#fff" opacity=".8"/>
+        </g>
+      </g>
+
+      <g id="bodyG">
+        <use href="#bodyP" fill="url(#gBody)" stroke="#4a2796" stroke-width="1.6" stroke-linejoin="round"/>
+        <ellipse cx="70" cy="104" rx="26" ry="19" fill="url(#gBelly)"/>
+        <!-- glossy highlights -->
+        <path d="M44 52C47 42 55 36 62 35" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="4.2" stroke-linecap="round"/>
+        <ellipse cx="41" cy="63" rx="2.4" ry="3.6" fill="#fff" opacity=".5"/>
+        <!-- calyx / cap -->
+        <path d="M70 43C58 43 45 39 40 30C51 33 57 31 61 24C63 30 66 32 70 32C74 32 77 30 79 24C83 31 89 33 100 30C95 39 82 43 70 43Z"
+              fill="url(#gLeaf)" stroke="#237a41" stroke-width="1.3" stroke-linejoin="round"/>
+        <path d="M70 34V42M61 31Q64 37 66 41M79 31Q76 37 74 41" stroke="#1f7a40" stroke-opacity=".55" stroke-width="1" fill="none" stroke-linecap="round"/>
+
+        <!-- cheeks -->
+        <ellipse cx="42" cy="95" rx="7.5" ry="4.8" fill="#ff7fb5" opacity=".55" filter="url(#blur2)"/>
+        <ellipse cx="98" cy="95" rx="7.5" ry="4.8" fill="#ff7fb5" opacity=".55" filter="url(#blur2)"/>
+
+        <!-- EYES -->
+        <g id="eyeL">
+          <ellipse cx="54" cy="78" rx="11.2" ry="12.6" fill="#fbf8ff"/>
+          <g clip-path="url(#clipL)">
+            <g id="irisL">
+              <circle cx="54" cy="79" r="8.6" fill="url(#gIris)"/>
+              <circle cx="54" cy="79" r="4.1" fill="#0b0422"/>
+            </g>
+            <ellipse cx="50.6" cy="73.6" rx="3.2" ry="3.6" fill="#fff"/>
+            <circle cx="58.2" cy="84.2" r="1.7" fill="#fff" opacity=".9"/>
+            <circle cx="56.4" cy="72.4" r="1" fill="#fff" opacity=".7"/>
+            <g id="lidL"><rect x="38" y="52" width="32" height="26.6" fill="url(#gBody)"/>
+              <path d="M40 78.6Q54 81.4 68 78.6" fill="none" stroke="#2a1650" stroke-width="2.3" stroke-linecap="round"/></g>
+            <g id="llidL"><rect x="38" y="96" width="32" height="22" fill="url(#gBody)"/></g>
+          </g>
+          <ellipse id="outL" cx="54" cy="78" rx="11.2" ry="12.6" fill="none" stroke="#2a1650" stroke-width="1.6"/>
+          <g id="lashL" stroke="#2a1650" stroke-width="1.7" stroke-linecap="round" fill="none">
+            <path d="M43.6 72.6Q41.6 70.8 40.2 70.6"/><path d="M45.2 69Q43.8 66.8 42.4 66.2"/>
+          </g>
+        </g>
+        <g id="eyeR">
+          <ellipse cx="86" cy="78" rx="11.2" ry="12.6" fill="#fbf8ff"/>
+          <g clip-path="url(#clipR)">
+            <g id="irisR">
+              <circle cx="86" cy="79" r="8.6" fill="url(#gIris)"/>
+              <circle cx="86" cy="79" r="4.1" fill="#0b0422"/>
+            </g>
+            <ellipse cx="82.6" cy="73.6" rx="3.2" ry="3.6" fill="#fff"/>
+            <circle cx="90.2" cy="84.2" r="1.7" fill="#fff" opacity=".9"/>
+            <circle cx="88.4" cy="72.4" r="1" fill="#fff" opacity=".7"/>
+            <g id="lidR"><rect x="70" y="52" width="32" height="26.6" fill="url(#gBody)"/>
+              <path d="M72 78.6Q86 81.4 100 78.6" fill="none" stroke="#2a1650" stroke-width="2.3" stroke-linecap="round"/></g>
+            <g id="llidR"><rect x="70" y="96" width="32" height="22" fill="url(#gBody)"/></g>
+          </g>
+          <ellipse id="outR" cx="86" cy="78" rx="11.2" ry="12.6" fill="none" stroke="#2a1650" stroke-width="1.6"/>
+          <g id="lashR" stroke="#2a1650" stroke-width="1.7" stroke-linecap="round" fill="none">
+            <path d="M96.4 72.6Q98.4 70.8 99.8 70.6"/><path d="M94.8 69Q96.2 66.8 97.6 66.2"/>
+          </g>
+        </g>
+
+        <!-- brows -->
+        <path id="browL" d="M45 62Q54 58 62 62" fill="none" stroke="#3b1d82" stroke-width="2.4" stroke-linecap="round"/>
+        <path id="browR" d="M78 62Q86 58 95 62" fill="none" stroke="#3b1d82" stroke-width="2.4" stroke-linecap="round"/>
+
+        <!-- MOUTH -->
+        <g id="mouth">
+          <path id="smile" d="M63 99Q70 106 77 99" fill="none" stroke="#2a1650" stroke-width="2.4" stroke-linecap="round"/>
+          <g id="openM" opacity="0">
+            <ellipse id="mE" cx="70" cy="101" rx="6" ry="5" fill="#2a0f45" stroke="#2a1650" stroke-width="1.6"/>
+            <g clip-path="url(#clipMouth)"><ellipse id="tongue" cx="70" cy="106" rx="4.4" ry="3.4" fill="#ff7f9f"/></g>
+          </g>
+        </g>
+
+        <!-- HANDS -->
+        <g id="handL"><ellipse cx="0" cy="0" rx="8" ry="7" fill="url(#gHand)" stroke="#4a2796" stroke-width="1.4"/>
+          <path d="M-4 -2.4Q-2 -4 0 -2.4M0 -2.4Q2 -4 4 -2.4" stroke="#4a2796" stroke-opacity=".5" stroke-width="1" fill="none" stroke-linecap="round"/></g>
+        <g id="handR"><ellipse cx="0" cy="0" rx="8" ry="7" fill="url(#gHand)" stroke="#4a2796" stroke-width="1.4"/>
+          <path d="M-4 -2.4Q-2 -4 0 -2.4M0 -2.4Q2 -4 4 -2.4" stroke="#4a2796" stroke-opacity=".5" stroke-width="1" fill="none" stroke-linecap="round"/></g>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var NS="http://www.w3.org/2000/svg";
+var stage=$("stage"),bubble=$("bubble"),thinkEl=$("think"),waveEl=$("wave");
+
+/* ---------- fluffy fur rim (generated once) ---------- */
+(function(){
+  var body=$("bodyP"),fur=$("fur"),L=body.getTotalLength(),N=64,i;
+  for(i=0;i<N;i++){
+    var t=i/N*L,p=body.getPointAtLength(t),q=body.getPointAtLength((t+1)%L);
+    var dx=q.x-p.x,dy=q.y-p.y,len=Math.hypot(dx,dy)||1,nx=dy/len,ny=-dx/len;
+    var cx=70,cy=78;if((p.x-cx)*nx+(p.y-cy)*ny<0){nx=-nx;ny=-ny}
+    var s=2.6+((i*37)%5)*0.7,bend=(i%2?1:-1)*1.4;
+    var path=document.createElementNS(NS,"path");
+    path.setAttribute("d","M"+(p.x-nx*1.5).toFixed(1)+" "+(p.y-ny*1.5).toFixed(1)+"Q"+(p.x+nx*s*.6-ny*bend).toFixed(1)+" "+(p.y+ny*s*.6+nx*bend).toFixed(1)+" "+(p.x+nx*s+ny*bend*.4).toFixed(1)+" "+(p.y+ny*s-nx*bend*.4).toFixed(1));
+    path.setAttribute("stroke",i%3?"#a57ef5":"#c4a4ff");
+    path.setAttribute("stroke-width",(1.5+(i%3)*.35).toFixed(2));
+    path.setAttribute("stroke-linecap","round");
+    path.setAttribute("fill","none");
+    fur.appendChild(path);
+  }
+})();
+
+/* ---------- state ---------- */
+var S={
+  mode:"idle",          // idle | listening | thinking | speaking | password
+  action:null,          // transient: dance | dizzy | nap | boop | giggle | wave | love | ooh
+  actionT:0, actionEnd:0,
+  watch:null,           // null | "instagram" | "app"
+  lastScroll:0, scrollDir:0,
+  gx:0, gy:0, tgx:0, tgy:0,    // gaze
+  blink:0, blinkT:0, nextBlink:1.8, blinkPhase:0, dbl:false,
+  mouth:0, tmouth:0, smileAmt:1,
+  lid:0, tlid:0,        // upper lid extra close (0..1) ; negative = wide
+  squint:0, tsquint:0,
+  brow:0, tbrow:0, browTilt:0, tbrowTilt:0,
+  handLx:30, handLy:98, handRx:110, handRy:98, handS:1, handSt:1,
+  hlt:{x:30,y:98}, hrt:{x:110,y:98},
+  tilt:0, ttilt:0, lean:0, tlean:0,
+  bob:0, spin:0, sway:0,
+  idleNext:7, lastActivity:0, lastComment:0, speakT:0, spkPhase:0, spkAmp:0
+};
+var now=0,last=performance.now()/1000,startT=last;
+
+function clamp(v,a,b){return v<a?a:v>b?b:v}
+function lerp(a,b,k){return a+(b-a)*k}
+function rnd(a,b){return a+Math.random()*(b-a)}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+
+/* ---------- bubble / fx ---------- */
+var bubTimer=0;
+function say(text,role,ms){
+  if(text==null)return;text=String(text).replace(/\s+/g," ").trim();
+  if(!text){hideBubble();return}
+  if(text.length>46)text="…"+text.slice(-44);
+  bubble.textContent=text;
+  bubble.className=(role==="user"?"user ":"")+"show";
+  clearTimeout(bubTimer);
+  if(ms!==0)bubTimer=setTimeout(hideBubble,ms||Math.min(6500,1800+text.length*55));
+}
+function hideBubble(){bubble.className=bubble.className.replace("show","").trim()}
+function fx(emoji,x,y,anim,dur,dx){
+  var e=document.createElement("div");e.className="fx";e.textContent=emoji;
+  e.style.left=x+"%";e.style.top=y+"%";e.style.setProperty("--dx",(dx||0)+"px");
+  e.style.animation=(anim||"rise")+" "+(dur||1.4)+"s ease-out forwards";
+  stage.appendChild(e);setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e)},(dur||1.4)*1000+80);
+}
+function burst(list,n){for(var i=0;i<n;i++)setTimeout(function(){fx(pick(list),rnd(26,70),rnd(30,60),"rise",rnd(1.1,1.8),rnd(-14,14))},i*140)}
+
+/* ---------- actions ---------- */
+var IDLE_LINES=["Kuch kaam hai? 🙋","Main yahin hun 💜","Main dekh raha hun 👀","Aaj kya plan hai? ✨","Pani piya? 💧","Smile karo 😊"];
+var WATCH_LINES=["Ooh, interesting! 👀","Haha, ye achha hai 😆","Mujhe bhi dikhana 🥺","Cute! 😍","Zyada scroll mat karo 😜","Wah! ✨"];
+function act(name){
+  if(S.mode==="password")return;
+  S.action=name;S.actionT=0;S.lastActivity=now;
+  switch(name){
+    case"dance":S.actionEnd=3.6;say("Let's dance! 💃",null,2200);burst(["🎵","💜","✨"],4);break;
+    case"dizzy":S.actionEnd=3.2;say("Woah… dizzy 😵‍💫",null,2400);break;
+    case"nap":S.actionEnd=6;say("Nap time… 😴",null,2200);break;
+    case"boop":S.actionEnd=1.1;say("Boop! 👉",null,1300);break;
+    case"giggle":S.actionEnd=1.8;say("Hehe, that tickles! 🤭",null,1800);burst(["💜","✨"],3);break;
+    case"wave":S.actionEnd=2.4;say("Hi! 👋",null,1800);break;
+    case"love":S.actionEnd=2.6;say("Tum best ho 💜",null,2200);burst(["💜","💖","💜"],5);break;
+    case"ooh":S.actionEnd=1.6;break;
+    case"think":S.actionEnd=3.4;say(pick(["Hmm… 🤔","Soch raha hun… 💭","Ek idea aaya! 💡"]),null,2400);break;
+  }
+}
+function scheduleIdle(){S.idleNext=now+rnd(8,16)}
+
+/* ---------- public API (called from native via evaluateJavascript) ---------- */
+var B=window.Buddy={
+  state:function(s){
+    s=String(s||"idle").toLowerCase();
+    if(s==="password")return B.password(true);
+    if(S.mode==="password")return;                    // password wins over everything
+    if(s!==S.mode){
+      S.mode=s;S.lastActivity=now;
+      if(s==="thinking"){say("Soch raha hun… 🤔",null,2200)}
+      else if(s==="listening"){say("Bolo, main sun raha hun 👂",null,1800)}
+      else if(s==="speaking"){hideBubble()}
+      else if(s==="idle"){S.action=null}
+    }
+    if(s!=="idle")S.action=null;
+  },
+  say:function(text,role,ms){say(text,role,ms)},
+  password:function(on){
+    on=!!on;
+    if(on&&S.mode==="password"){S.pwT=now}
+    else if(on&&S.mode!=="password"){S.prev=S.mode;S.mode="password";S.action=null;S.pwT=now;say("Main nahi dekh raha! 🙈",null,0)}
+    else if(!on&&S.mode==="password"){S.mode=S.prev||"idle";say("Maine kuch nahi dekha 😇",null,1700);scheduleIdle()}
+  },
+  app:function(pkg){
+    pkg=String(pkg||"").toLowerCase();
+    var w=pkg.indexOf("instagram")>=0?"instagram":(pkg&&pkg.indexOf("jarvis")<0&&pkg.indexOf("systemui")<0&&pkg.indexOf("launcher")<0?"app":null);
+    if(w!==S.watch){S.watch=w;
+      if(w==="instagram"&&S.mode==="idle"){say("Instagram? Main bhi dekhunga 👀",null,2200);act("ooh")}}
+  },
+  scroll:function(dir){
+    S.lastScroll=now;S.scrollDir=dir>=0?1:-1;
+    if(S.mode==="idle"&&S.watch&&!S.action&&now-S.lastComment>28){S.lastComment=now;say(pick(WATCH_LINES),null,2200)}
+  },
+  react:function(n){act(n)}
+};
+window.setBuddyState=B.state;window.setBuddyText=B.say;
+
+/* ---------- touch ---------- */
+var tapT=0;
+stage.addEventListener("pointerdown",function(e){
+  var r=stage.getBoundingClientRect();
+  S.tgx=clamp(((e.clientX-r.left)/r.width-.5)*2,-1,1);S.tgy=clamp(((e.clientY-r.top)/r.height-.5)*2,-1,1);
+  S.lastActivity=now;
+  if(S.mode!=="idle")return;
+  var t=performance.now();
+  if(t-tapT<320)act("giggle");else act("boop");
+  tapT=t;
+},true);
+
+/* ---------- main loop (30 fps) ---------- */
+var el={eyeL:$("irisL"),eyeR:$("irisR"),lidL:$("lidL"),lidR:$("lidR"),llL:$("llidL"),llR:$("llidR"),
+  lashL:$("lashL"),lashR:$("lashR"),browL:$("browL"),browR:$("browR"),smile:$("smile"),openM:$("openM"),
+  mE:$("mE"),cmE:$("cmE"),tongue:$("tongue"),handL:$("handL"),handR:$("handR"),all:$("all"),shadow:$("shadow"),
+  outL:$("outL"),outR:$("outR"),star:$("star"),ant:$("ant"),bodyG:$("bodyG"),fur:$("fur")};
+var acc=0;
+function frame(ts){
+  requestAnimationFrame(frame);
+  var t=ts/1000;if(t-last<0.032)return;
+  var dt=Math.min(t-last,.1);last=t;now=t-startT;
+  if(document.hidden)return;
+  update(dt);render();
+}
+function update(dt){
+  var m=S.mode,a=S.action,k=Math.min(1,dt*9);
+  S.actionT+=dt;
+  if(m==="password"&&now-S.pwT>180)B.password(false);   // safety: never stay blind forever
+  if(a&&S.actionT>S.actionEnd){S.action=a=null;scheduleIdle()}
+
+  /* defaults */
+  var ttilt=0,tlean=0,tbrow=0,tbt=0,tlid=0,tsq=0,tmouth=0,smile=1;
+  var hl={x:30,y:98},hr={x:110,y:98},hs=1,sway=0,bobAmp=2.2,bobSpd=2.2;
+  var tgx=S.tgx*.5,tgy=S.tgy*.4;
+  S.tgx*=.985;S.tgy*=.985;                                   // touch-gaze fades back
+
+  /* ---- idle micro gaze ---- */
+  if(!S._gz||now>S._gz){S._gz=now+rnd(.9,2.6);S._rgx=rnd(-.8,.8);S._rgy=rnd(-.5,.5)}
+
+  if(m==="password"){
+    tlid=1;tsq=0;tbrow=-.1;hs=1.55;smile=.6;bobAmp=1.2;
+    hl={x:53,y:79};hr={x:87,y:79};tgx=0;tgy=0;
+    if(Math.sin(now*9)>0.995)ttilt=0;
+  }else if(a==="nap"){
+    tlid=1;tsq=.3;tmouth=0;smile=.7;bobAmp=2.8;bobSpd=1.1;ttilt=-3;
+    if(S.actionT%2.2<.05)fx("💤",58,18,"rise",2.2,8);
+  }else if(a==="dizzy"){
+    S.spin+=dt*9;tgx=Math.cos(S.spin)*.9;tgy=Math.sin(S.spin)*.7;ttilt=Math.sin(now*6)*8;sway=Math.sin(now*8)*4;
+    tbrow=-.5;tmouth=.25;smile=0;hl={x:22,y:92};hr={x:118,y:92};
+    if(((S.actionT*4)|0)!==S._dz){S._dz=(S.actionT*4)|0;fx("💫",rnd(30,64),rnd(18,34),"pop",1.1)}
+  }else if(a==="dance"){
+    sway=Math.sin(now*7)*8;ttilt=Math.sin(now*7)*9;bobAmp=5;bobSpd=7;tsq=.45;tbrow=.5;tmouth=.45+Math.abs(Math.sin(now*7))*.1;
+    hl={x:22,y:70+Math.sin(now*7)*14};hr={x:118,y:70-Math.sin(now*7)*14};tgx=Math.sin(now*3.5)*.6;tgy=-.1;
+  }else if(a==="boop"){
+    tmouth=.55;smile=0;tbrow=.9;tlid=-.35;tlean=-.08;bobAmp=0;hl={x:26,y:88};hr={x:114,y:88};
+  }else if(a==="giggle"){
+    tsq=.95;tbrow=.6;tmouth=.5+Math.abs(Math.sin(now*14))*.35;sway=Math.sin(now*16)*2.6;bobAmp=3;bobSpd=12;
+  }else if(a==="wave"){
+    tsq=.5;tmouth=.3;tbrow=.5;hr={x:112,y:56+Math.sin(now*12)*7};tgx=.2;
+  }else if(a==="love"){
+    tsq=.85;tbrow=.5;smile=1.3;tmouth=.18;ttilt=Math.sin(now*3)*5;bobAmp=3.2;bobSpd=4;hl={x:46,y:104};hr={x:94,y:104};
+  }else if(a==="ooh"){
+    tlid=-.4;tbrow=1;tmouth=.4;smile=0;tgy=.4;
+  }else if(m==="thinking"||a==="think"){
+    tgx=-.75+Math.sin(now*1.1)*.18;tgy=-.75;tbrow=1;tbt=1;ttilt=-6;tmouth=.07;smile=.1;
+    hr={x:84,y:106};bobAmp=1.6;sway=Math.sin(now*1.6)*1.5;
+    el.star.setAttribute("transform","translate(76 7) rotate("+(now*220%360)+")");
+  }else if(m==="listening"){
+    tlid=-.3;tbrow=.8;tlean=-.04;tgx=0;tgy=0;smile=.9;tmouth=0;bobAmp=2.6;
+    hl={x:27,y:94};hr={x:113,y:94};
+  }else if(m==="speaking"){
+    S.spkPhase+=dt*(7+3*Math.sin(now*1.3));
+    if(now>S.speakT){S.speakT=now+rnd(.08,.24);S.spkAmp=Math.random()<.18?.12:rnd(.35,1)}
+    tmouth=Math.abs(Math.sin(S.spkPhase))*S.spkAmp;smile=.5;tsq=.25;tbrow=.35+Math.sin(now*3)*.2;
+    bobAmp=3;bobSpd=5.5;tgx=Math.sin(now*.9)*.2;tgy=-.05;sway=Math.sin(now*2.2)*2.5;
+    hl={x:26+Math.sin(now*3)*3,y:92};hr={x:114-Math.sin(now*3)*3,y:92};
+  }else{
+    /* idle / watching */
+    if(S.watch&&now-S.lastScroll<1.4){                         // following the scroll
+      tgx=Math.sin(now*2.4)*.25;tgy=S.scrollDir>0?.65:-.5;tbrow=.5;tlid=-.2;
+      tgy+=Math.sin(now*9)*.12;
+    }else if(S.watch){                                         // staring at the feed
+      tgx=S._rgx*.3;tgy=.45+S._rgy*.15;tsq=.1;
+    }else{tgx=S._rgx;tgy=S._rgy}
+    smile=1;
+    if(now>S.idleNext&&!S.action){
+      var r=Math.random(),pool=S.watch?["think","wave","love","ooh","think","dance"]:["think","wave","love","dance","giggle","look","look"];
+      if(now-S.lastActivity>45&&!S.watch)pool=["nap","dizzy"];
+      else if(Math.random()<.12)pool=["dizzy"];
+      var c=pick(pool);
+      if(c==="look"){say(pick(IDLE_LINES),null,2400);scheduleIdle()}else act(c);
+    }
+  }
+
+  /* thought dots / sound ring */
+  thinkEl.className=(m==="thinking"||a==="think"?"on":"");
+  waveEl.className=(m==="listening"?"on":"");
+
+  /* ---- blinking (realistic double/slow blinks) ---- */
+  if(m!=="password"&&a!=="nap"){
+    if(S.blinkPhase===0&&now>S.nextBlink){S.blinkPhase=1;S.blinkT=0}
+    if(S.blinkPhase===1){S.blinkT+=dt;S.blink=clamp(S.blinkT/.07,0,1);if(S.blinkT>.07){S.blinkPhase=2;S.blinkT=0}}
+    else if(S.blinkPhase===2){S.blinkT+=dt;S.blink=1-clamp(S.blinkT/.13,0,1);if(S.blinkT>.13){
+      S.blinkPhase=0;S.blink=0;
+      if(!S.dbl&&Math.random()<.2){S.dbl=true;S.nextBlink=now+.12}else{S.dbl=false;S.nextBlink=now+rnd(1.6,4.6)}}}
+  }else S.blink=0;
+
+  /* ---- ease everything ---- */
+  S.gx=lerp(S.gx,clamp(tgx,-1,1),Math.min(1,dt*(m==="idle"?7:10)));S.gy=lerp(S.gy,clamp(tgy,-1,1),Math.min(1,dt*7));
+  S.tlid=tlid;S.lid=lerp(S.lid,tlid,Math.min(1,dt*12));
+  S.squint=lerp(S.squint,tsq,k);S.brow=lerp(S.brow,tbrow,k);S.browTilt=lerp(S.browTilt,tbt,k);
+  S.mouth=lerp(S.mouth,tmouth,Math.min(1,dt*(m==="speaking"?22:10)));S.smileAmt=lerp(S.smileAmt,smile,k);
+  S.tilt=lerp(S.tilt,ttilt,k*.7);S.lean=lerp(S.lean,tlean,k*.7);S.sway=lerp(S.sway,sway,k);
+  S.hlt=hl;S.hrt=hr;S.handS=lerp(S.handS,hs,Math.min(1,dt*10));
+  var hk=Math.min(1,dt*(m==="password"?11:9));
+  S.handLx=lerp(S.handLx,hl.x,hk);S.handLy=lerp(S.handLy,hl.y,hk);S.handRx=lerp(S.handRx,hr.x,hk);S.handRy=lerp(S.handRy,hr.y,hk);
+  S.bob=Math.sin(now*bobSpd)*bobAmp;
+  if(m!=="thinking")el.star.setAttribute("transform","translate(76 7) rotate("+Math.sin(now*2.6)*14+")");
+}
+
+function render(){
+  /* body bob / squash / tilt */
+  var bob=S.bob,br=Math.sin(now*2.6)*.012;
+  el.all.setAttribute("transform","translate("+(S.sway).toFixed(2)+" "+bob.toFixed(2)+") rotate("+S.tilt.toFixed(2)+" 70 128) translate(70 128) scale("+(1-br*.6).toFixed(4)+" "+(1+br+S.lean).toFixed(4)+") translate(-70 -128)");
+  var sh=1-bob*.02;el.shadow.setAttribute("rx",(30*sh).toFixed(1));el.shadow.setAttribute("opacity",(.22-bob*.01).toFixed(3));
+
+  /* eyes: gaze moves iris, lid closes */
+  var ix=S.gx*3.1,iy=S.gy*3.0;
+  var tf="translate("+ix.toFixed(2)+" "+iy.toFixed(2)+")";
+  el.eyeL.setAttribute("transform",tf);el.eyeR.setAttribute("transform",tf);
+  /* upper lid: open rests at -13.4 (hidden above), closed = 0.  blink+lid */
+  var close=clamp(Math.max(S.blink,S.lid)+(S.squint*.28)*(1-Math.max(S.blink,S.lid)),-.4,1);
+  var ly=close<0?-13.4+close*6:-13.4+close*25.6;   // translateY of upper lid (-13.4 open ... 12.2 shut)
+  var lt="translate(0 "+ly.toFixed(2)+")";
+  el.lidL.setAttribute("transform",lt);el.lidR.setAttribute("transform",lt);
+  /* lower lid pushes up when smiling / squinting (happy eyes ^_^) */
+  var up=-S.squint*9-(S.blink>.5?S.blink*2:0);
+  var lt2="translate(0 "+up.toFixed(2)+")";
+  el.llL.setAttribute("transform",lt2);el.llR.setAttribute("transform",lt2);
+  var oo=(1-clamp(close,0,1)*.95).toFixed(2);el.outL.setAttribute("opacity",oo);el.outR.setAttribute("opacity",oo);
+  /* lashes follow the lid */
+  var lsh=clamp(ly+13.4,0,25.6)*.30;
+  var ltf="translate(0 "+lsh.toFixed(2)+")";el.lashL.setAttribute("transform",ltf);el.lashR.setAttribute("transform",ltf);
+
+  /* brows */
+  var by=-S.brow*3.6+(S.mode==="password"?1:0),bt=S.browTilt*4;
+  el.browL.setAttribute("transform","translate(0 "+by.toFixed(2)+") rotate("+(S.brow<0?-S.brow*14:0)+" 54 62)");
+  el.browR.setAttribute("transform","translate(0 "+(by-bt).toFixed(2)+") rotate("+(S.brow<0?S.brow*14:0)+" 86 62)");
+
+  /* mouth */
+  var o=S.mouth;
+  if(o<.08){
+    el.openM.setAttribute("opacity",0);el.smile.setAttribute("opacity",1);
+    var s=S.smileAmt,dy=6*s;
+    el.smile.setAttribute("d","M"+(63+(1-clamp(s,0,1))*3)+" 99Q70 "+(99+dy).toFixed(1)+" "+(77-(1-clamp(s,0,1))*3)+" 99");
+  }else{
+    el.smile.setAttribute("opacity",0);el.openM.setAttribute("opacity",1);
+    var rx=4.6+o*4.4,ry=1.6+o*7.6,cy=99.6+o*3.4;
+    el.mE.setAttribute("rx",rx.toFixed(2));el.mE.setAttribute("ry",ry.toFixed(2));el.mE.setAttribute("cy",cy.toFixed(2));
+    el.cmE.setAttribute("rx",rx.toFixed(2));el.cmE.setAttribute("ry",ry.toFixed(2));el.cmE.setAttribute("cy",cy.toFixed(2));
+    el.tongue.setAttribute("cy",(cy+ry*.65).toFixed(2));
+  }
+
+  /* hands */
+  var hs=S.handS;
+  el.handL.setAttribute("transform","translate("+S.handLx.toFixed(1)+" "+S.handLy.toFixed(1)+") scale("+hs.toFixed(2)+")");
+  el.handR.setAttribute("transform","translate("+S.handRx.toFixed(1)+" "+S.handRy.toFixed(1)+") scale("+hs.toFixed(2)+")");
+}
+
+requestAnimationFrame(frame);
+S.nextBlink=1.5;scheduleIdle();
+/* tiny hello so the person knows it loaded */
+setTimeout(function(){if(S.mode==="idle")say("Hi! Main Baingan hun 💜",null,2200)},700);
+})();
+</script>
+</body>
+</html>

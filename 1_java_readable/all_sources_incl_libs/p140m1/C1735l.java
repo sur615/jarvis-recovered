@@ -1,0 +1,108 @@
+package p140m1;
+
+import com.google.crypto.tink.shaded.protobuf.AbstractC1269j;
+import com.google.crypto.tink.shaded.protobuf.AbstractC1297z;
+import com.google.crypto.tink.shaded.protobuf.C1260e0;
+import com.google.crypto.tink.shaded.protobuf.C1267i;
+import com.google.crypto.tink.shaded.protobuf.C1296y;
+import com.google.crypto.tink.shaded.protobuf.InterfaceC1252a0;
+import p168u.AbstractC2179e;
+
+/* renamed from: m1.l */
+/* loaded from: classes.dex */
+public final class C1735l extends AbstractC1297z {
+    private static final C1735l DEFAULT_INSTANCE;
+    public static final int KEY_VALUE_FIELD_NUMBER = 3;
+    public static final int PARAMS_FIELD_NUMBER = 2;
+    private static volatile InterfaceC1252a0 PARSER = null;
+    public static final int VERSION_FIELD_NUMBER = 1;
+    private AbstractC1269j keyValue_ = AbstractC1269j.f4524c;
+    private C1743p params_;
+    private int version_;
+
+    static {
+        C1735l c1735l = new C1735l();
+        DEFAULT_INSTANCE = c1735l;
+        AbstractC1297z.m2995v(C1735l.class, c1735l);
+    }
+
+    /* renamed from: A */
+    public static void m3923A(C1735l c1735l, C1267i c1267i) {
+        c1735l.getClass();
+        c1735l.keyValue_ = c1267i;
+    }
+
+    /* renamed from: B */
+    public static C1735l m3924B() {
+        return DEFAULT_INSTANCE;
+    }
+
+    /* renamed from: F */
+    public static C1733k m3925F() {
+        return (C1733k) DEFAULT_INSTANCE.m2998j();
+    }
+
+    /* renamed from: y */
+    public static void m3926y(C1735l c1735l) {
+        c1735l.version_ = 0;
+    }
+
+    /* renamed from: z */
+    public static void m3927z(C1735l c1735l, C1743p c1743p) {
+        c1735l.getClass();
+        c1743p.getClass();
+        c1735l.params_ = c1743p;
+    }
+
+    /* renamed from: C */
+    public final AbstractC1269j m3928C() {
+        return this.keyValue_;
+    }
+
+    /* renamed from: D */
+    public final C1743p m3929D() {
+        C1743p c1743p = this.params_;
+        return c1743p == null ? C1743p.m3948z() : c1743p;
+    }
+
+    /* renamed from: E */
+    public final int m3930E() {
+        return this.version_;
+    }
+
+    @Override // com.google.crypto.tink.shaded.protobuf.AbstractC1297z
+    /* renamed from: k */
+    public final Object mo2999k(int i) {
+        switch (AbstractC2179e.m4564a(i)) {
+            case 0:
+                return (byte) 1;
+            case 1:
+                return null;
+            case 2:
+                return new C1260e0(DEFAULT_INSTANCE, "\u0000\u0003\u0000\u0000\u0001\u0003\u0003\u0000\u0000\u0000\u0001\u000b\u0002\t\u0003\n", new Object[]{"version_", "params_", "keyValue_"});
+            case 3:
+                return new C1735l();
+            case 4:
+                return new C1733k(DEFAULT_INSTANCE);
+            case 5:
+                return DEFAULT_INSTANCE;
+            case 6:
+                InterfaceC1252a0 interfaceC1252a0 = PARSER;
+                if (interfaceC1252a0 == null) {
+                    synchronized (C1735l.class) {
+                        try {
+                            interfaceC1252a0 = PARSER;
+                            if (interfaceC1252a0 == null) {
+                                interfaceC1252a0 = new C1296y();
+                                PARSER = interfaceC1252a0;
+                            }
+                        } finally {
+                        }
+                    }
+                }
+                return interfaceC1252a0;
+            default:
+                throw new UnsupportedOperationException();
+        }
+    }
+}

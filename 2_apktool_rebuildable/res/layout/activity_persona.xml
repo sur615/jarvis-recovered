@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:background="?themeBg" android:focusable="true" android:focusableInTouchMode="true" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/topBar" android:paddingTop="16.0dip" android:paddingBottom="12.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="16.0dip" android:paddingEnd="16.0dip" app:layout_constraintTop_toTopOf="parent">
+        <ImageButton android:id="@id/btnBack" android:background="@drawable/bg_jarvis_icon_square" android:layout_width="44.0dip" android:layout_height="44.0dip" android:src="@drawable/ic_back" android:contentDescription="Back" app:tint="?themeTextPrimary" />
+        <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dip">
+            <TextView android:textSize="20.0sp" android:textStyle="bold" android:textColor="?themeTextPrimary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="AI Persona" android:fontFamily="sans-serif-medium" />
+            <TextView android:textSize="12.0sp" android:textColor="?themeTextMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Choose your companion personality" android:fontFamily="sans-serif" />
+        </LinearLayout>
+    </LinearLayout>
+    <ScrollView android:id="@id/scrollPersona" android:scrollbars="none" android:descendantFocusability="beforeDescendants" android:layout_width="fill_parent" android:layout_height="0.0dip" android:paddingStart="20.0dip" android:paddingEnd="20.0dip" app:layout_constraintBottom_toTopOf="@id/layoutBottomBar" app:layout_constraintTop_toBottomOf="@id/topBar">
+        <LinearLayout android:orientation="vertical" android:paddingTop="8.0dip" android:paddingBottom="24.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <com.google.android.material.card.MaterialCardView android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="14.0dip" app:cardBackgroundColor="?themeCardBg" app:cardCornerRadius="18.0dip" app:strokeColor="?themeCardBorder" app:strokeWidth="1.0dip">
+                <LinearLayout android:orientation="vertical" android:padding="16.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="?themeAccent" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="YOUR OPERATOR PROFILE" android:letterSpacing="0.08" />
+                    <TextView android:textSize="16.0sp" android:textStyle="bold" android:textColor="?themeTextPrimary" android:id="@id/tvPersonaPreview" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="7.0dip" android:text="Jarvis Pro · Charon" />
+                    <TextView android:textSize="12.0sp" android:textColor="?themeTextMuted" android:id="@id/tvPersonaGreeting" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="3.0dip" android:text="Ready to help, jarvisxali." />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/cardPersonaJarvis" android:background="@drawable/bg_jarvis_card" android:padding="16.0dip" android:focusable="true" android:clickable="true" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="12.0dip">
+                <FrameLayout android:layout_width="48.0dip" android:layout_height="48.0dip">
+                    <ImageView android:background="@drawable/bg_jarvis_avatar" android:padding="12.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent" android:src="@drawable/ic_nav_home" android:contentDescription="Jarvis" app:tint="@color/accent_sapphire" />
+                </FrameLayout>
+                <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dip">
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                        <TextView android:textSize="16.0sp" android:textStyle="bold" android:textColor="?themeTextPrimary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Jarvis Pro" android:fontFamily="sans-serif-medium" />
+                        <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="@color/accent_sapphire" android:background="@drawable/bg_jarvis_chip" android:paddingTop="2.0dip" android:paddingBottom="2.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="DEFAULT AI" android:maxLines="1" android:singleLine="true" android:fontFamily="sans-serif-medium" android:paddingStart="6.0dip" android:paddingEnd="6.0dip" android:layout_marginStart="8.0dip" />
+                    </LinearLayout>
+                    <TextView android:textSize="12.0sp" android:textColor="?themeTextMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="Intelligent, witty &amp; strategic assistant by jarvisxali" android:fontFamily="sans-serif" />
+                </LinearLayout>
+                <RadioButton android:id="@id/rbSelectJarvis" android:focusable="false" android:clickable="false" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            </LinearLayout>
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/cardPersonaGirlfriend" android:background="@drawable/bg_jarvis_card" android:padding="16.0dip" android:focusable="true" android:clickable="true" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="12.0dip">
+                <FrameLayout android:layout_width="48.0dip" android:layout_height="48.0dip">
+                    <ImageView android:background="@drawable/bg_jarvis_avatar" android:padding="12.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent" android:src="@drawable/ic_nav_chat" android:contentDescription="Girlfriend" app:tint="#ffec4899" />
+                </FrameLayout>
+                <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dip">
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                        <TextView android:textSize="16.0sp" android:textStyle="bold" android:textColor="?themeTextPrimary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Girlfriend Mode (Pari)" android:fontFamily="sans-serif-medium" />
+                        <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="#ffec4899" android:background="@drawable/bg_jarvis_chip" android:paddingTop="2.0dip" android:paddingBottom="2.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="SWEET" android:maxLines="1" android:singleLine="true" android:fontFamily="sans-serif-medium" android:paddingStart="6.0dip" android:paddingEnd="6.0dip" android:layout_marginStart="8.0dip" />
+                    </LinearLayout>
+                    <TextView android:textSize="12.0sp" android:textColor="?themeTextMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="Caring, warm, affectionate Hinglish companion" android:fontFamily="sans-serif" />
+                </LinearLayout>
+                <RadioButton android:id="@id/rbSelectGirlfriend" android:focusable="false" android:clickable="false" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            </LinearLayout>
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/cardPersonaBoyfriend" android:background="@drawable/bg_jarvis_card" android:padding="16.0dip" android:focusable="true" android:clickable="true" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="12.0dip">
+                <FrameLayout android:layout_width="48.0dip" android:layout_height="48.0dip">
+                    <ImageView android:background="@drawable/bg_jarvis_avatar" android:padding="12.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent" android:src="@drawable/ic_settings_shield" android:contentDescription="Boyfriend" app:tint="#ff3b82f6" />
+                </FrameLayout>
+                <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dip">
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                        <TextView android:textSize="16.0sp" android:textStyle="bold" android:textColor="?themeTextPrimary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Boyfriend Mode (Kabir)" android:fontFamily="sans-serif-medium" />
+                        <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="#ff3b82f6" android:background="@drawable/bg_jarvis_chip" android:paddingTop="2.0dip" android:paddingBottom="2.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="CHARMING" android:maxLines="1" android:singleLine="true" android:fontFamily="sans-serif-medium" android:paddingStart="6.0dip" android:paddingEnd="6.0dip" android:layout_marginStart="8.0dip" />
+                    </LinearLayout>
+                    <TextView android:textSize="12.0sp" android:textColor="?themeTextMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="Charismatic, protective &amp; supportive partner" android:fontFamily="sans-serif" />
+                </LinearLayout>
+                <RadioButton android:id="@id/rbSelectBoyfriend" android:focusable="false" android:clickable="false" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            </LinearLayout>
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/cardPersonaTechGpt" android:background="@drawable/bg_jarvis_card" android:padding="16.0dip" android:focusable="true" android:clickable="true" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="20.0dip">
+                <FrameLayout android:layout_width="48.0dip" android:layout_height="48.0dip">
+                    <ImageView android:background="@drawable/bg_jarvis_avatar" android:padding="12.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent" android:src="@drawable/ic_code_chip" android:contentDescription="jarvisxali" app:tint="#ff10b981" />
+                </FrameLayout>
+                <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dip">
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                        <TextView android:textSize="16.0sp" android:textStyle="bold" android:textColor="?themeTextPrimary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="jarvisxali Mode" android:fontFamily="sans-serif-medium" />
+                        <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="#ff10b981" android:background="@drawable/bg_jarvis_chip" android:paddingTop="2.0dip" android:paddingBottom="2.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="NEURAL CORE" android:maxLines="1" android:singleLine="true" android:fontFamily="sans-serif-medium" android:paddingStart="6.0dip" android:paddingEnd="6.0dip" android:layout_marginStart="8.0dip" />
+                    </LinearLayout>
+                    <TextView android:textSize="12.0sp" android:textColor="?themeTextMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="Ultra-fast code architecture, research &amp; deep reasoning" android:fontFamily="sans-serif" />
+                </LinearLayout>
+                <RadioButton android:id="@id/rbSelectTechGpt" android:focusable="false" android:clickable="false" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            </LinearLayout>
+            <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="?themeTextMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="8.0dip" android:text="User Name (Default: jarvisxali)" android:fontFamily="sans-serif-medium" />
+            <LinearLayout android:orientation="vertical" android:background="@drawable/bg_jarvis_card" android:padding="16.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="16.0dip">
+                <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="?themeTextPrimary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="How should this persona address you?" android:fontFamily="sans-serif-medium" />
+                <com.google.android.material.textfield.TextInputLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" app:boxBackgroundMode="outline" app:boxCornerRadiusBottomEnd="12.0dip" app:boxCornerRadiusBottomStart="12.0dip" app:boxCornerRadiusTopEnd="12.0dip" app:boxCornerRadiusTopStart="12.0dip" app:boxStrokeColor="@color/accent_sapphire">
+                    <com.google.android.material.textfield.TextInputEditText android:textSize="14.0sp" android:textColor="?themeTextPrimary" android:id="@id/etUserName" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="jarvisxali" android:hint="jarvisxali" android:inputType="textPersonName" android:fontFamily="sans-serif" />
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+            <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="?themeTextMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="8.0dip" android:text="Voice Tone" android:fontFamily="sans-serif-medium" />
+            <RadioGroup android:id="@id/rgVoiceGroup" android:background="@drawable/bg_jarvis_card" android:padding="14.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="24.0dip">
+                <RadioButton android:textSize="13.0sp" android:textColor="?themeTextPrimary" android:id="@id/rbVoiceAoede" android:paddingTop="6.0dip" android:paddingBottom="6.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="Aoede (Warm, expressive female voice)" android:fontFamily="sans-serif-medium" />
+                <View android:background="@color/border_subtle" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+                <RadioButton android:textSize="13.0sp" android:textColor="?themeTextPrimary" android:id="@id/rbVoiceKore" android:paddingTop="6.0dip" android:paddingBottom="6.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="Kore (Gentle, calm female voice)" android:fontFamily="sans-serif-medium" />
+                <View android:background="@color/border_subtle" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+                <RadioButton android:textSize="13.0sp" android:textColor="?themeTextPrimary" android:id="@id/rbVoiceFenrir" android:paddingTop="6.0dip" android:paddingBottom="6.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="Fenrir (Deep, protective charismatic male voice)" android:fontFamily="sans-serif-medium" />
+                <View android:background="@color/border_subtle" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+                <RadioButton android:textSize="13.0sp" android:textColor="?themeTextPrimary" android:id="@id/rbVoicePuck" android:paddingTop="6.0dip" android:paddingBottom="6.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="Puck (Crisp, modern dynamic male voice)" android:fontFamily="sans-serif-medium" />
+                <View android:background="@color/border_subtle" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+                <RadioButton android:textSize="13.0sp" android:textColor="?themeTextPrimary" android:id="@id/rbVoiceCharon" android:paddingTop="6.0dip" android:paddingBottom="6.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="Charon (Distinguished butler male voice)" android:fontFamily="sans-serif-medium" />
+            </RadioGroup>
+        </LinearLayout>
+    </ScrollView>
+    <LinearLayout android:id="@id/layoutBottomBar" android:background="?themeBg" android:paddingTop="12.0dip" android:paddingBottom="20.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="20.0dip" android:paddingEnd="20.0dip" app:layout_constraintBottom_toBottomOf="parent">
+        <com.google.android.material.button.MaterialButton android:textSize="15.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@id/btnActivatePersona" android:background="@drawable/bg_jarvis_pill_button" android:layout_width="fill_parent" android:layout_height="54.0dip" android:text="Activate Persona" android:textAllCaps="false" android:fontFamily="sans-serif-medium" app:backgroundTint="@null" />
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

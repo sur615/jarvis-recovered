@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/rootMainLayout" android:background="?themeBg" android:clipChildren="false" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <FrameLayout android:id="@id/fragmentContainer" android:layout_width="fill_parent" android:layout_height="fill_parent" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+    <LinearLayout android:orientation="horizontal" android:id="@id/bottomDock" android:background="@drawable/bg_jarvis_dock" android:paddingTop="3.0dip" android:paddingBottom="3.0dip" android:clipChildren="false" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="64.0dip" android:layout_marginBottom="16.0dip" android:paddingStart="6.0dip" android:paddingEnd="6.0dip" android:layout_marginStart="14.0dip" android:layout_marginEnd="14.0dip" android:elevation="12.0dip" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent">
+        <FrameLayout android:id="@id/tabHome" android:focusable="true" android:clickable="true" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+            <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="vertical" android:id="@id/pillTabHome" android:background="@drawable/bg_dock_item_active" android:layout_width="wrap_content" android:layout_height="fill_parent" android:minWidth="52.0dip" android:paddingHorizontal="10.0dip" android:paddingVertical="3.0dip">
+                <ImageView android:id="@id/ivTabHome" android:layout_width="22.0dip" android:layout_height="22.0dip" android:src="@drawable/ic_nav_home" android:contentDescription="Home" app:tint="?themeTextPrimary" />
+                <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="?themeTextPrimary" android:id="@id/tvTabHome" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="Home" android:includeFontPadding="false" android:fontFamily="sans-serif-medium" />
+            </LinearLayout>
+        </FrameLayout>
+        <FrameLayout android:id="@id/tabChat" android:focusable="true" android:clickable="true" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+            <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="vertical" android:id="@id/pillTabChat" android:layout_width="wrap_content" android:layout_height="fill_parent" android:minWidth="52.0dip" android:paddingHorizontal="10.0dip" android:paddingVertical="3.0dip">
+                <ImageView android:id="@id/ivTabChat" android:layout_width="22.0dip" android:layout_height="22.0dip" android:src="@drawable/ic_nav_chat" android:contentDescription="Chat" app:tint="?themeTextMuted" />
+                <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="?themeTextMuted" android:id="@id/tvTabChat" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="Chat" android:includeFontPadding="false" android:fontFamily="sans-serif-medium" />
+            </LinearLayout>
+        </FrameLayout>
+        <FrameLayout android:id="@id/tabMic" android:focusable="true" android:clickable="true" android:clipChildren="false" android:clipToPadding="false" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+            <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="vertical" android:id="@id/pillTabMic" android:background="@drawable/bg_dock_mic_highlight" android:layout_width="56.0dip" android:layout_height="56.0dip" android:translationY="-8.0dip">
+                <ImageView android:id="@id/ivTabMic" android:layout_width="28.0dip" android:layout_height="28.0dip" android:src="@drawable/ic_mic_jarvis" android:contentDescription="Voice" app:tint="#ffffffff" />
+                <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@id/tvTabMic" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Voice" android:includeFontPadding="false" android:fontFamily="sans-serif-medium" />
+            </LinearLayout>
+        </FrameLayout>
+        <FrameLayout android:id="@id/tabSettings" android:focusable="true" android:clickable="true" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+            <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="vertical" android:id="@id/pillTabSettings" android:layout_width="wrap_content" android:layout_height="fill_parent" android:minWidth="52.0dip" android:paddingHorizontal="10.0dip" android:paddingVertical="3.0dip">
+                <ImageView android:id="@id/ivTabSettings" android:layout_width="22.0dip" android:layout_height="22.0dip" android:src="@drawable/ic_nav_settings" android:contentDescription="Settings" app:tint="?themeTextMuted" />
+                <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="?themeTextMuted" android:id="@id/tvTabSettings" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="Settings" android:includeFontPadding="false" android:fontFamily="sans-serif-medium" />
+            </LinearLayout>
+        </FrameLayout>
+        <FrameLayout android:id="@id/tabUpdates" android:focusable="true" android:clickable="true" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+            <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="vertical" android:id="@id/pillTabUpdates" android:layout_width="wrap_content" android:layout_height="fill_parent" android:minWidth="52.0dip" android:paddingHorizontal="10.0dip" android:paddingVertical="3.0dip">
+                <FrameLayout android:layout_width="wrap_content" android:layout_height="wrap_content">
+                    <ImageView android:id="@id/ivTabUpdates" android:layout_width="22.0dip" android:layout_height="22.0dip" android:src="@drawable/ic_nav_bell" android:contentDescription="Updates" app:tint="?themeTextMuted" />
+                    <View android:layout_gravity="end|center|top" android:id="@id/badgeUpdates" android:background="@drawable/bg_jarvis_mic_center" android:layout_width="6.0dip" android:layout_height="6.0dip" android:backgroundTint="@color/status_red" />
+                </FrameLayout>
+                <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="?themeTextMuted" android:id="@id/tvTabUpdates" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="Updates" android:includeFontPadding="false" android:fontFamily="sans-serif-medium" />
+            </LinearLayout>
+        </FrameLayout>
+    </LinearLayout>
+    <com.jarvis.assistant.ui.widget.CurvedDockLineView android:id="@id/dockCurvedLine" android:layout_width="0.0dip" android:layout_height="24.0dip" android:layout_marginTop="-21.0dip" android:elevation="14.0dip" app:layout_constraintEnd_toEndOf="@id/bottomDock" app:layout_constraintStart_toStartOf="@id/bottomDock" app:layout_constraintTop_toTopOf="@id/bottomDock" />
+</androidx.constraintlayout.widget.ConstraintLayout>

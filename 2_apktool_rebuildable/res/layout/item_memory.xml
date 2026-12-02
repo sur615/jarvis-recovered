@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="@drawable/bg_card_futuristic" android:padding="16.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="12.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="?themeAccent" android:id="@id/tvMemoryCategory" android:background="@drawable/bg_badge_action" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="PREFERENCES" android:letterSpacing="0.05" android:paddingHorizontal="10.0dip" android:paddingVertical="4.0dip" />
+        <TextView android:textSize="11.0sp" android:textColor="?themeTextMuted" android:id="@id/tvMemoryDate" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Sep 12, 2026 • 15:30" android:layout_weight="1.0" android:layout_marginStart="10.0dip" />
+        <ImageButton android:id="@id/btnEditMemory" android:background="?selectableItemBackgroundBorderless" android:layout_width="32.0dip" android:layout_height="32.0dip" android:src="@drawable/ic_edit" android:contentDescription="Edit" app:tint="?themeTextSecondary" />
+        <ImageButton android:id="@id/btnDeleteMemory" android:background="?selectableItemBackgroundBorderless" android:layout_width="32.0dip" android:layout_height="32.0dip" android:src="@drawable/ic_delete" android:contentDescription="Delete" android:layout_marginStart="4.0dip" app:tint="@color/status_red" />
+    </LinearLayout>
+    <TextView android:textSize="14.0sp" android:textColor="?themeTextPrimary" android:id="@id/tvMemoryFact" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:text="Favorite song is Believer." android:lineSpacingExtra="3.0dip" />
+</LinearLayout>
